@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ShopFlow OMS Prototype</title>
+    <link rel="stylesheet" href="css/prototype.css">
+</head>
+<body>
+    <div class="promo-bar">
+        <strong>Admin Console</strong> &middot; Synchronized with Storefront via Shared 7-Table Data Store
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">S</span>
+                <span>ShopFlow Admin</span>
+            </a>
+
+            <nav class="nav-links" style="display:flex;">
+                <a href="index.html" class="nav-btn">&larr; Back to Storefront</a>
+                <button type="button" class="btn btn-primary btn-sm" id="top-add-product-btn">+ Add Product</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="admin-reset-btn">Reset Demo Data</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container admin-shell">
+            <aside class="card admin-sidebar">
+                <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted); font-weight:700;">
+                    Management
+                </div>
+                <div class="admin-nav">
+                    <button type="button" class="admin-tab active" data-tab="overview">
+                        <span>Overview &amp; Sales</span>
+                    </button>
+                    <button type="button" class="admin-tab" data-tab="products">
+                        <span>Products</span>
+                        <span class="badge badge-muted" id="side-prod-count">0</span>
+                    </button>
+                    <button type="button" class="admin-tab" data-tab="orders">
+                        <span>Customer Orders</span>
+                        <span class="badge badge-muted" id="side-order-count">0</span>
+                    </button>
+                </div>
+            </aside>
+
+            <section id="admin-root">
+                <!-- Rendered interactively by js/admin.js -->
+            </section>
+        </div>
+    </main>
+
+    <!-- Add / Edit Product Modal -->
+    <div class="modal-backdrop" id="product-modal">
+        <div class="card modal-card" style="max-width:560px;">
+            <button type="button" class="modal-close" id="close-product-modal" aria-label="Close">&times;</button>
+            <h2 id="product-modal-title" style="margin-bottom:1rem;">Add New Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="pf-id">
+                <div class="form-group">
+                    <label for="pf-name">Product Name</label>
+                    <input id="pf-name" type="text" class="form-control" required minlength="2" placeholder="e.g. Studio Condenser Mic">
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="pf-category">Category</label>
+                        <select id="pf-category" class="form-control" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pf-image">Product Illustration</label>
+                        <select id="pf-image" class="form-control">
+                            <option value="images/headphones.svg">Headphones</option>
+                            <option value="images/smartwatch.svg">Smart Watch</option>
+                            <option value="images/keyboard.svg">Mechanical Keyboard</option>
+                            <option value="images/mouse.svg">Wireless Mouse</option>
+                            <option value="images/backpack.svg">Backpack</option>
+                            <option value="images/sunglasses.svg">Sunglasses</option>
+                            <option value="images/lamp.svg">Desk Lamp</option>
+                            <option value="images/kettle.svg">Kettle</option>
+                            <option value="images/shoes.svg">Running Shoes</option>
+                            <option value="images/bottle.svg">Insulated Flask</option>
+                            <option value="images/default.svg">Generic Product</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="pf-price">Price ($)</label>
+                        <input id="pf-price" type="number" step="0.01" min="0" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pf-stock">Stock Quantity</label>
+                        <input id="pf-stock" type="number" min="0" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pf-desc">Description</label>
+                    <textarea id="pf-desc" rows="3" class="form-control" required minlength="10"></textarea>
+                </div>
+                <div class="form-group" style="display:flex; align-items:center; gap:0.5rem;">
+                    <input id="pf-active" type="checkbox" checked>
+                    <label for="pf-active" style="margin:0;">Active (Visible on Storefront)</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/store.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

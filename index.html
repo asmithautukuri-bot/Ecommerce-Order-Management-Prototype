@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopFlow OMS - Interactive Storefront Prototype</title>
+    <link rel="stylesheet" href="css/prototype.css">
+</head>
+<body>
+    <div class="promo-bar">
+        Free Express Shipping on orders over <strong>$100</strong> &middot; Interactive DBMS Frontend Prototype (Mirrors 7 MySQL Tables)
+    </div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <button type="button" class="brand" id="nav-home-brand">
+                <span class="brand-mark">S</span>
+                <span>ShopFlow</span>
+            </button>
+
+            <form class="nav-search" id="search-form">
+                <input type="search" id="search-input" placeholder="Search headphones, keyboards, shoes..." aria-label="Search products">
+                <button type="submit" class="btn btn-secondary btn-sm">Search</button>
+            </form>
+
+            <button type="button" id="nav-toggle" class="nav-toggle">Menu</button>
+
+            <nav id="nav-links" class="nav-links">
+                <button type="button" class="nav-btn active" data-view="home">Shop</button>
+                <button type="button" class="nav-btn" data-view="orders">Order History</button>
+                <a href="admin.html" class="nav-btn">Admin Dashboard</a>
+                <button type="button" class="nav-btn cart-pill" data-view="cart">
+                    <span>Cart</span>
+                    <span id="cart-badge" class="badge-count">0</span>
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="account-btn">Account</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container" id="app-root">
+            <!-- Rendered interactively by js/storefront.js -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            ShopFlow E-Commerce Order Management System &middot; Interactive Frontend Prototype &middot;
+            <a href="admin.html">Open Admin Dashboard</a> &middot;
+            <button type="button" id="reset-demo-btn" style="background:none;border:none;color:var(--primary);cursor:pointer;font-weight:600;">Reset Sample Data</button>
+        </div>
+    </footer>
+
+    <!-- Account / Login / Register Modal -->
+    <div class="modal-backdrop" id="auth-modal">
+        <div class="card modal-card">
+            <button type="button" class="modal-close" id="close-auth-modal" aria-label="Close">&times;</button>
+            <h2 id="auth-modal-title" style="margin-bottom:0.35rem;">Customer Account</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.1rem;" id="auth-modal-sub">
+                Switch demo users or register a new customer into the prototype Users table.
+            </p>
+            <div id="auth-modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/store.js"></script>
+    <script src="js/storefront.js"></script>
+</body>
+</html>
